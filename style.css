@@ -1,0 +1,266 @@
+:root {
+  --cell-w: 3rem;
+  --cell-h: 3.6rem;
+  --azul: #3b82f6;
+  --azul-escuro: #1d4ed8;
+  --verde: #22c55e;
+  --verde-escuro: #15803d;
+  --vermelho: #ef4444;
+  --amarelo: #fbbf24;
+  --roxo: #8b5cf6;
+  --cinza: #94a3b8;
+  --fundo-cartao: #ffffff;
+  --texto: #1e293b;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Comic Sans MS", "Chalkboard SE", "Marker Felt", "Baloo 2", system-ui, sans-serif;
+  background: linear-gradient(160deg, #c7e9ff 0%, #e9d8ff 50%, #ffe6f2 100%);
+  color: var(--texto);
+  display: flex;
+  justify-content: center;
+  padding: 1.2rem;
+}
+
+#confetti {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+#app {
+  width: 100%;
+  max-width: 760px;
+}
+
+.topo { text-align: center; margin-bottom: 1rem; }
+.topo h1 {
+  font-size: clamp(1.8rem, 6vw, 2.8rem);
+  margin: 0;
+  color: var(--azul-escuro);
+  text-shadow: 2px 2px 0 #fff, 4px 4px 0 rgba(0,0,0,0.08);
+}
+.subtitulo { margin: 0.2rem 0 0; font-size: 1.1rem; color: #475569; }
+
+.cartao {
+  background: var(--fundo-cartao);
+  border-radius: 26px;
+  padding: 1.6rem;
+  box-shadow: 0 12px 30px rgba(80, 80, 160, 0.18);
+  border: 4px solid #fff;
+}
+
+/* ---------- SETUP ---------- */
+#setup h2 { text-align: center; margin-top: 0; color: var(--roxo); }
+.campos {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.campo { display: flex; flex-direction: column; gap: 0.3rem; font-size: 1.1rem; }
+.campo span { font-weight: bold; color: #475569; padding-left: 0.3rem; }
+.campo input {
+  width: 9rem;
+  font-family: inherit;
+  font-size: 2rem;
+  text-align: center;
+  padding: 0.5rem;
+  border: 3px solid var(--azul);
+  border-radius: 16px;
+  outline: none;
+}
+.campo input:focus { border-color: var(--roxo); box-shadow: 0 0 0 4px rgba(139,92,246,0.2); }
+.divisao-simbolo { font-size: 2.6rem; color: var(--roxo); padding-bottom: 0.4rem; }
+
+.botao {
+  font-family: inherit;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 18px;
+  padding: 0.7rem 1.3rem;
+  cursor: pointer;
+  color: #fff;
+  background: var(--azul);
+  box-shadow: 0 5px 0 rgba(0,0,0,0.18);
+  transition: transform 0.08s, box-shadow 0.08s, filter 0.1s;
+}
+.botao:hover { filter: brightness(1.07); }
+.botao:active { transform: translateY(4px); box-shadow: 0 1px 0 rgba(0,0,0,0.18); }
+.botao-grande { display: block; margin: 1.4rem auto 0; font-size: 1.4rem; padding: 0.9rem 2.4rem; background: var(--verde); }
+.botao-verde { background: var(--verde); }
+.botao-azul { background: var(--azul); }
+.botao-cinza { background: var(--cinza); }
+
+.sugestoes { margin-top: 1.4rem; text-align: center; }
+.sugestoes-titulo { display: block; margin-bottom: 0.5rem; color: #64748b; }
+.chip {
+  font-family: inherit;
+  font-size: 1rem;
+  background: #eef2ff;
+  border: 2px dashed var(--roxo);
+  color: var(--azul-escuro);
+  border-radius: 14px;
+  padding: 0.4rem 0.8rem;
+  margin: 0.25rem;
+  cursor: pointer;
+}
+.chip:hover { background: var(--roxo); color: #fff; }
+
+.erro { color: var(--vermelho); text-align: center; font-weight: bold; margin: 0.5rem 0; }
+
+/* ---------- JOGO ---------- */
+.instrucao {
+  text-align: center;
+  font-size: 1.25rem;
+  background: #fff7e6;
+  border: 3px solid var(--amarelo);
+  border-radius: 16px;
+  padding: 0.7rem 1rem;
+  margin: 0 0 1.2rem;
+  min-height: 1.4em;
+}
+.instrucao b { color: var(--azul-escuro); }
+
+#board {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  margin: 0 auto;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 0.5rem 0.2rem 0.5rem;
+}
+
+#work-grid {
+  display: grid;
+  grid-auto-rows: var(--cell-h);
+  margin: 0 auto;
+}
+
+.cell {
+  width: var(--cell-w);
+  height: var(--cell-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: bold;
+  line-height: 1;
+}
+.cell.dividendo { color: var(--texto); }
+.cell.produto { color: var(--vermelho); }
+.cell.sub { border-bottom: 4px solid var(--texto); }
+.cell.sinal { color: var(--vermelho); font-size: 1.6rem; }
+.cell.resto { color: var(--verde-escuro); }
+.cell.divisor { color: var(--azul-escuro); }
+.cell.q-digit { color: var(--verde-escuro); }
+.cell.q-virgula { color: var(--texto); }
+.cell.bar-left { border-left: 5px solid var(--texto); }
+.cell.bar-bottom { border-bottom: 5px solid var(--texto); }
+.cell.baixou {
+  color: var(--azul);
+  animation: cair 0.45s ease;
+}
+@keyframes cair {
+  0% { transform: translateY(-1.4em); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+/* entrada da subtração dentro da grade */
+.sub-input {
+  width: 100%;
+  height: 2.9rem;
+  align-self: center;
+  font-family: inherit;
+  font-size: 2rem;
+  font-weight: bold;
+  text-align: right;
+  padding: 0 0.3rem;
+  border: 3px solid var(--azul);
+  border-radius: 12px;
+  outline: none;
+  background: #f0f9ff;
+  color: var(--texto);
+}
+.sub-input:focus { border-color: var(--roxo); box-shadow: 0 0 0 4px rgba(139,92,246,0.2); }
+.sub-input.errado { border-color: var(--vermelho); background: #fee2e2; animation: tremer 0.3s; }
+
+/* entrada do quociente dentro da grade */
+.quo-input {
+  width: 88%;
+  height: 3.1rem;
+  align-self: center;
+  justify-self: center;
+  font-family: inherit;
+  font-size: 2rem;
+  font-weight: bold;
+  text-align: center;
+  border: 3px solid var(--azul);
+  border-radius: 12px;
+  outline: none;
+  background: #f0f9ff;
+  color: var(--texto);
+}
+.quo-input:focus { border-color: var(--roxo); box-shadow: 0 0 0 4px rgba(139,92,246,0.25); }
+.quo-input.certo { border-color: var(--verde); background: #dcfce7; color: var(--verde-escuro); }
+.quo-input.errado { border-color: var(--vermelho); background: #fee2e2; color: var(--vermelho); animation: tremer 0.3s; }
+
+@keyframes tremer {
+  0%,100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.feedback {
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: bold;
+  min-height: 1.6em;
+  margin-top: 1rem;
+}
+.feedback.ok { color: var(--verde-escuro); }
+.feedback.nok { color: var(--vermelho); }
+.feedback.festa { color: var(--roxo); font-size: 1.5rem; }
+
+.escolha { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; margin-top: 1rem; }
+.controles { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; }
+
+.tabuada {
+  margin: 1.2rem auto 0;
+  max-width: 280px;
+  background: #eff6ff;
+  border: 3px solid var(--azul);
+  border-radius: 16px;
+  padding: 0.8rem 1rem;
+}
+.tabuada h3 { margin: 0 0 0.5rem; text-align: center; color: var(--azul-escuro); }
+.tabuada-linha {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.15rem;
+  padding: 0.15rem 0.4rem;
+  border-radius: 8px;
+}
+.tabuada-linha:nth-child(even) { background: #dbeafe; }
+
+.rodape { text-align: center; margin-top: 1.2rem; color: #64748b; font-size: 0.95rem; }
+
+@media (max-width: 480px) {
+  :root { --cell-w: 2.3rem; --cell-h: 2.9rem; }
+  .cell, .quo-input, .sub-input { font-size: 1.5rem; }
+}

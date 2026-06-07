@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aprender Divisão 🪄</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+
+  <div id="app">
+    <header class="topo">
+      <h1>🧮 Aprender a Dividir</h1>
+      <p class="subtitulo">O método da chave, passo a passo!</p>
+    </header>
+
+    <!-- TELA DE MONTAGEM -->
+    <section id="setup" class="cartao">
+      <h2>Monte a sua conta</h2>
+      <div class="campos">
+        <label class="campo">
+          <span>Dividendo</span>
+          <input id="in-dividend" type="number" inputmode="numeric" min="0" placeholder="ex: 125" />
+        </label>
+        <div class="divisao-simbolo">÷</div>
+        <label class="campo">
+          <span>Divisor</span>
+          <input id="in-divisor" type="number" inputmode="numeric" min="1" placeholder="ex: 5" />
+        </label>
+      </div>
+      <p id="setup-error" class="erro" hidden></p>
+      <button id="btn-start" class="botao botao-grande">Começar! 🚀</button>
+
+      <div class="sugestoes">
+        <span class="sugestoes-titulo">Experimente:</span>
+        <button class="chip" data-d="125" data-v="5">125 ÷ 5</button>
+        <button class="chip" data-d="84" data-v="4">84 ÷ 4</button>
+        <button class="chip" data-d="365" data-v="7">365 ÷ 7</button>
+        <button class="chip" data-d="7" data-v="2">7 ÷ 2</button>
+        <button class="chip" data-d="1024" data-v="5">1024 ÷ 5</button>
+      </div>
+    </section>
+
+    <!-- TELA DO JOGO -->
+    <section id="game" class="cartao" hidden>
+      <p id="instruction" class="instrucao"></p>
+
+      <div id="board">
+        <div id="work-grid"></div>
+      </div>
+
+      <div id="feedback" class="feedback"></div>
+
+      <div id="choice-buttons" class="escolha" hidden>
+        <button id="btn-continue" class="botao botao-verde">Continuar com vírgula ▶️</button>
+        <button id="btn-stop" class="botao botao-cinza">Terminar e deixar resto</button>
+      </div>
+
+      <div id="controls" class="controles">
+        <button id="btn-tabuada" class="botao botao-azul">📖 Ver tabuada</button>
+        <button id="btn-reset" class="botao botao-cinza">🔄 Nova divisão</button>
+      </div>
+
+      <div id="tabuada" class="tabuada" hidden></div>
+    </section>
+
+    <footer class="rodape">Feito para aprender brincando ✨</footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
